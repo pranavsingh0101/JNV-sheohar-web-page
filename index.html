@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jawahar Navodaya Vidyalaya - Sheohar</title>
+  <style>
+    :root{--accent:#0b5;--muted:#666}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;color:#222}
+    header{background:linear-gradient(90deg,#063c6b, #0b5);color:white;padding:28px 20px}
+    .container{max-width:1100px;margin:20px auto;padding:0 18px}
+    nav{display:flex;gap:12px;flex-wrap:wrap}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;padding:6px 10px;border-radius:6px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:center}
+    .card{background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(10,10,10,0.06);padding:16px}
+    h1,h2{margin:6px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    footer{background:#f5f7fb;padding:22px;margin-top:34px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--accent);color:#003}
+    /* modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center}
+    .modal .imgwrap{max-width:92vw;max-height:86vh}
+    .modal img{max-width:100%;max-height:86vh;border-radius:8px}
+    /* responsive */
+    @media(max-width:880px){.hero{grid-template-columns:1fr}}
+    /* simple table */
+    table{width:100%;border-collapse:collapse;background:#e8f5e9;border-radius:8px;overflow:hidden}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;color:#000}
+    .small{font-size:0.92rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education System</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#alumni">Alumni</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="hero" id="home">
+        <div>
+          <img src="data:image/jpeg;base64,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" alt="JNV Logo" style="height:100px;margin-right:40px;vertical-align:middle"><h1 style="display:inline-block;vertical-align:middle">Jawahar Navodaya Vidyalaya, Sheohar</h1>
+          <p class="small">Village Bisahi, Post Sheohar, District Sheohar, Bihar — CBSE affiliated residential school for grades 6–12.</p>
+          <p class="card small" style="margin-top:12px">Established: 2003 • Affiliation No.: 340035</p>
+        </div>
+        <div class="card">
+          <strong>Quick facts</strong>
+          <table>
+            <tr><th>Principal</th><td id="principal">Sushma Sinha</td></tr>
+            <tr><th>Phone</th><td><a href="rel +91-9431653244"></a>9431653244</td></tr>
+            <tr><th>Email</th> <td><a href="rel jnvsheohar2003@gmail.com">jnvsheohar2003@gmail.com</a></td></tr>
+            <tr><th>Region</th><td>Navodaya Vidyalaya Samiti — Patna Region</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="card" style="margin-top:18px">
+      <h2>About the School</h2>
+      <p>Jawahar Navodaya Vidyalayas (JNVs) are a system of central government residential schools providing free quality education to talented children predominantly from rural areas. JNV Sheohar aims to provide holistic education — academics, sports, and co-curricular activities — fostering leadership and social responsibility.</p>
+    </section>
+
+    <section id="education" class="card" style="margin-top:18px">
+      <h2>Education System</h2>
+      <p>JNV follows the CBSE curriculum with emphasis on:</p>
+      <ul>
+        <li>Strong foundational learning in Languages, Mathematics and Science</li>
+        <li>Continuous & Comprehensive Evaluation (CCE) and child-centered pedagogy</li>
+        <li>Residential education — guided study hours, remedial classes & peer learning</li>
+        <li>Skill development, vocational training & digital literacy (as per NEP 2020 guidelines)</li>
+      </ul>
+      <h3>Academic structure</h3>
+      <table>
+        <thead><tr><th>Grade</th><th>Focus</th></tr></thead>
+        <tbody>
+          <tr><td>6–8</td><td>Foundations, languages, basic sciences, activity-based learning</td></tr>
+          <tr><td>9–10</td><td>Subject specialization begins, board exam preparation</td></tr>
+          <tr><td>11–12</td><td>Stream choices: Science/Commerce/Humanities, career guidance</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="minister" class="card" style="margin-top:18px">
+      <h2>Ministry / Leadership</h2>
+      <p>The Navodaya Vidyalaya Samiti (an autonomous body under the Government of India, Ministry of Education) administers JNVs. Current Union Minister of Education: <span id="edmin"></span>.</p>
+      <div class="grid-3" style="margin-top:12px">
+        <div>
+          <h4>Regional Office — Patna</h4>
+          <p class="small">Navodaya Vidyalaya Samiti, Patna Region<br>Wing A & B, 5th Floor, Karpuri Thakur Sadan, Ashiana-Digha Road, Patna — 800025<br>Phone: 0612-2565085</p>
+        </div>
+        <div>
+          <h4>School Contact</h4>
+          <p class="small">Jawahar Navodaya Vidyalaya, Village Bisahi, Sheohar — 843329<br>Phone: +91-9431653244<br>Email: jnvsheohar2003@gmail.com</p>
+        </div>
+        <div>
+          <h4>Affiliation</h4>
+          <p class="small">CBSE Affiliation No. 340035 • Year of Foundation: 2003</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="card" style="margin-top:18px">
+      <h2>School Photographs</h2>
+      <p class="small"></p>
+      <div class="gallery" id="schoolGallery">
+        <!-- Replace the src with your actual images -->
+        <img src="school building.jpeg" alt="School building" data-full="images/school1_large.jpg">
+        <img src="classroom.jpeg" alt="Classroom" data-full="images/school2_large.jpg">
+        <img src="assembly.jpeg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="program.jpeg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student2.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student3.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student4.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student5.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student6.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student7.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student8.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student9.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        <img src="student10.jpg" alt="Campus" data-full="images/school3_large.jpg">
+        </div>
+    </section>
+
+    <section id="alumni" class="card" style="margin-top:18px">
+      <h2>Alumni & Achievements</h2>
+      <p class="small"></p>
+      <div class="grid-3">
+         <div>
+          <img src="kalpna.jpeg" alt="Alumnus 1" style="width:100%;height:260px;object-fit:cover;border-radius:8px">
+          <h4>Dr.Kalpna Kumari</h4>
+          <p class="small">Neet:-Air 01 (2018)<br>MBBS From MAMC<br>PG:-PGI</p>
+        </div>
+        <div>
+          <img src="deepak.jpg" alt="Alumnus 3" style="width:100%;height:260px;object-fit:cover;border-radius:8px">
+          <h4>Deepak Kumar Singh</h4>
+          <p class="small">Class 10th & 12Th District topper.<br>GOV.teacher</p>
+        </div><div>
+          <img src="Bhusan.jpg" alt="Alumnus 6" style="width:100%;height:260px;object-fit:cover;border-radius:8px">
+          <h4>Bhusan Kumar</h4>
+          <p class="small">Neet:-2021<br>MBBS From PMCH</p>
+         </div>
+        <div>
+          <img src="anil.jpg" alt="Alumnus 2" style="width:100%;height:260px;object-fit:cover;border-radius:8px">
+          <h4>Anil Kumar Singh</h4>
+          <p class="small">Class 10th 2nd District Topper<br>Class 12th District Topper(2022)</p>
+        </div>
+        <div>
+          <img src="abhimanyu.jpg" alt="Alumnus 1" style="width:100%;height:260px;object-fit:cover;border-radius:8px">
+          <h4>Abhimanyu Singh</h4>
+          <p class="small">Class 10th District Topper.(2020)<br>
+          Neet Air :-311(2022) <br> MBBS From MAMC</p>
+        </div>
+         <div>
+          <img src="Gandhi.jpg" alt="Alumnus 4" style="width:100%;height:260px;object-fit:cover;border-radius:8px">
+          <h4>Gandhi Suman</h4>
+          <p class="small">Neet 2025<br>MBBS from PMCH</p>
+        </div>
+         <div>
+          <img src="Suresh.jpg" alt="Alumnus 5" style="width:100%;height:260px;object-fit:cover;border-radius:8px">
+          <h4>Suresh Kumar</h4>
+          <p class="small">Neet 2025<br>MBBS From IGMS </p>
+        </div>
+        <div>
+          <img src="Suraj.jpg" alt="Alumnus 8" style="width:100%;height:260px;object-fit:cover;border-radius:8px">
+          <h4>Suraj Kumar</h4>
+          <p class="small">Jee (2025)<br>Nit<br>Btech</p>
+      </div>
+    </section>
+
+    <section id="contact" class="card" style="margin-top:18px">
+      <h2>Contact & Useful Links</h2>
+      <p class="small">For official info and downloads visit the Navodaya Vidyalaya Samiti website or contact the Patna regional office.</p>
+      <ul>
+        <li>Official JNV Sheohar page: <span class="small"><a href="https://navodaya.gov.in/nvs/nvs-school/SHEOHAR/en/home/">JNV Sheohar</a>
+</span></li>
+        <li>Navodaya Vidyalaya Samiti — Patna Regional Office </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+        <div>
+          <strong>Navodaya Vidyalaya Samiti — Patna Region</strong>
+          <p class="small">Wing A & B, 5th Floor, Karpuri Thakur Sadan, Ashiana-Digha Road, Patna — 800025<br>Phone: 0612-2565085/2565920</p>
+        </div>
+        <div>
+           <img src="https://navodaya.gov.in/nvs/export/sites/nvs/ro/Chandigarh/images/dp.jpg_498640807.jpg" alt="Campus" data-full="images/school3_large.jpg">
+           <h3 class="small">Chairman,NVS<span id="footer-min"></span></h3>
+          <p class="small">Hon'ble Minister of Education:-Shri Dharamendra Pradhan<span id="footer-min"></span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Modal for gallery -->
+<div class="modal" id="modal"><div class="imgwrap card"><img id="modalImg" src="" alt=""></div></div>
+
+
+<script>
+// Simple gallery modal
+document.querySelectorAll('.gallery img').forEach(img=>{
+img.addEventListener('click',()=>{
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modalImg');
+modalImg.src = img.dataset.full || img.src;
+modal.style.display='flex';
+})
+})
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.style.display='none'})
+
+
+// Populate minister and principal from injected data (if available)
+(function(){
+// These values are intended to be replaced server-side or by a small script when deploying.
+const ministerName = 'Shri Dharmendra Pradhan';
+const principalName = 'Sushma Sinha';
+document.getElementById('footer-min').textContent = ministerName;
+document.getElementById('edmin').textContent = ministerName;
+document.getElementById('principal').textContent = principalName;
+})();
+</script>
+ 
+</body>
+</html>
